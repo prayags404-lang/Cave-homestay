@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Cave Homestay Darjeeling</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.ph-bg{background:linear-gradient(150deg,#2d4a2a,#4a6b3c,#6a9050);}
+.about-page{padding:80px 80px;background:var(--cream);}
+
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:96px;}
+.sg-visual{position:relative;height:580px;}
+.sgv-main{position:absolute;right:0;top:0;width:80%;height:75%;background:linear-gradient(145deg,#2d4a2a,#4a6b3c,#6a9050);display:flex;align-items:center;justify-content:center;}
+.sgv-accent{position:absolute;left:0;bottom:0;width:52%;height:46%;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:3px solid var(--cream);}
+.sgv-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold);font-weight:300;line-height:1;}
+.sgv-lbl{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--fog);}
+.sgv-tag{position:absolute;top:20px;left:0;background:var(--gold);color:var(--deep);font-size:.58rem;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;font-weight:600;}
+
+.story-text p{font-size:.82rem;line-height:2;color:#6b5f50;margin-bottom:18px;font-weight:300;}
+.story-text strong{color:var(--stone);font-weight:600;}
+.story-divider{width:48px;height:1px;background:var(--gold);margin:28px 0;}
+
+/* values */
+.values{background:var(--deep);padding:80px 80px;}
+.values .section-title{color:var(--cream);}
+.values .section-title em{color:var(--fog);}
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px;}
+.val-card{padding:36px 28px;border:1px solid rgba(184,147,90,.1);transition:all .3s;position:relative;}
+.val-card:hover{background:rgba(184,147,90,.06);border-color:rgba(184,147,90,.3);}
+.val-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:rgba(184,147,90,.2);font-weight:300;line-height:1;margin-bottom:16px;}
+.val-icon{position:absolute;top:36px;right:28px;width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.4;}
+.val-name{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--cream);margin-bottom:8px;}
+.val-desc{font-size:.72rem;color:var(--fog);line-height:1.8;font-weight:300;}
+
+/* stats -->  */
+.stats-band{background:var(--gold);padding:56px 80px;}
+.sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.sb-item{text-align:center;padding:24px;border-right:1px solid rgba(26,21,16,.15);}
+.sb-item:last-child{border-right:none;}
+.sb-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;color:var(--deep);font-weight:300;line-height:1;}
+.sb-label{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:rgba(26,21,16,.7);margin-top:4px;}
+
+/* testimonials -->  */
+.testimonials{background:var(--mist);padding:80px 80px;}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px;}
+.t-card{background:var(--cream);padding:36px 30px;border:1px solid rgba(44,36,22,.07);transition:all .3s;}
+.t-card:hover{box-shadow:0 12px 40px rgba(44,36,22,.1);transform:translateY(-3px);}
+.t-stars{color:var(--gold);font-size:.85rem;letter-spacing:3px;margin-bottom:16px;}
+.t-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;color:var(--stone);line-height:1.75;margin-bottom:20px;font-style:italic;}
+.t-divider{width:32px;height:1px;background:var(--gold);margin-bottom:14px;}
+.t-author{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.t-loc{font-size:.6rem;color:#9a8a70;letter-spacing:1px;margin-top:2px;}
+
+/* team / host -->  */
+.host{background:var(--stone);padding:80px 80px;}
+.host-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:center;margin-top:52px;}
+.host-visual{position:relative;height:480px;}
+.hv-img{width:100%;height:100%;background:linear-gradient(145deg,#1a2e1a,#2d4a2a,#4a6b3c);display:flex;align-items:center;justify-content:center;}
+.hv-badge{position:absolute;bottom:28px;right:-20px;background:var(--gold);color:var(--deep);padding:16px 24px;}
+.hv-badge-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;}
+.hv-badge-sub{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.host-text .section-title{color:var(--cream);}
+.host-text .section-title em{color:var(--fog);}
+.host-text p{font-size:.8rem;color:var(--fog);line-height:1.95;margin-bottom:16px;font-weight:300;}
+.host-contact{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+
+@media(max-width:1024px){
+  .about-page{padding:60px 40px;}
+  .story-grid{grid-template-columns:1fr;gap:48px;}
+  .sg-visual{height:380px;}
+  .val-grid{grid-template-columns:repeat(2,1fr);}
+  .sb-grid{grid-template-columns:repeat(2,1fr);}
+  .t-grid{grid-template-columns:repeat(2,1fr);}
+  .host-grid{grid-template-columns:1fr;gap:48px;}
+  .host-visual{height:320px;}
+  .values,.stats-band,.testimonials,.host{padding:60px 40px;}
+}
+@media(max-width:768px){
+  .about-page{padding:48px 24px;}
+  .val-grid{grid-template-columns:1fr;}
+  .sb-grid{grid-template-columns:1fr 1fr;}
+  .t-grid{grid-template-columns:1fr;}
+  .values,.stats-band,.testimonials,.host{padding:48px 24px;}
+  .hv-badge{right:0;}
+}
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Cave <span>Homestay</span></a>
+  <ul class="nav-links">
+    <li><a href="gallery.html">Gallery</a></li><li><a href="rooms.html">Rooms</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://wa.me/917602138962" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <button class="mobile-close" onclick="document.getElementById('mob').classList.remove('open')">✕</button>
+  <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="rooms.html">Rooms</a>
+  <a href="features.html">Features</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</div>
+
+<div style="height:70px"></div>
+<div class="page-hero">
+  <div class="page-hero-bg ph-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-tag">Our Story</div>
+    <h1 class="page-hero-title">About <em>Cave Homestay</em></h1>
+  </div>
+</div>
+
+<div class="about-page">
+  <div class="story-grid">
+    <div class="sg-visual">
+      <div class="sgv-main"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width=".6" opacity=".25"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></div>
+      <div class="sgv-accent">
+        <div class="sgv-num">4.9★</div>
+        <div class="sgv-lbl">Guest Rating</div>
+      </div>
+      <div class="sgv-tag">Tukdah, Darjeeling</div>
+    </div>
+    <div class="story-text">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">A Home <em>in the Mist</em></h2>
+      <p>Nestled deep in the Darjeeling hills at <strong>Maneydara Basti, Tukdah Tea Estate</strong>, Cave Homestay is a labour of love — a family-run retreat born from a genuine desire to share the beauty of this extraordinary place with the world.</p>
+      <p>The name "Cave Homestay" comes from the ancient natural cave located close by, a local treasure that has long captivated the imagination of those who venture here. It felt only right to let it lend its mystique to our little home.</p>
+      <p>We offer four comfortable rooms — three double-bedded rooms and one spacious family suite — each thoughtfully designed to keep you close to nature while surrounding you with warmth and comfort. Wake up to mist drifting over tea rows. Fall asleep to the sound of the forest.</p>
+      <div class="story-divider"></div>
+      <p>Our philosophy is simple: <strong>treat every guest like family.</strong> Whether you're a couple seeking a quiet escape, a family on an adventure, or solo travellers seeking solitude in the mountains — Cave Homestay is your home away from home.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="values">
+  <div class="section-tag">What Drives Us</div>
+  <h2 class="section-title">Our <em>Values</em></h2>
+  <div class="val-grid">
+    <div class="val-card">
+      <div class="val-num">01</div>
+      <svg class="val-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <div class="val-name">Genuine Hospitality</div>
+      <div class="val-desc">We welcome every guest as family. Our warmth is authentic, not performative — the genuine spirit of Darjeeling hospitality.</div>
+    </div>
+    <div class="val-card">
+      <div class="val-num">02</div>
+      <svg class="val-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="val-name">Nature First</div>
+      <div class="val-desc">We believe the natural world around us is our greatest asset. We protect and celebrate it in everything we do.</div>
+    </div>
+    <div class="val-card">
+      <div class="val-num">03</div>
+      <svg class="val-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="val-name">Honest Value</div>
+      <div class="val-desc">We offer genuine value — comfortable, clean rooms and real experiences at prices that respect our guests.</div>
+    </div>
+    <div class="val-card">
+      <div class="val-num">04</div>
+      <svg class="val-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <div class="val-name">Community Roots</div>
+      <div class="val-desc">We are deeply rooted in the local Tukdah community. Supporting local livelihoods and sharing local culture is part of who we are.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="sb-grid">
+    <div class="sb-item"><div class="sb-num">4</div><div class="sb-label">Comfortable Rooms</div></div>
+    <div class="sb-item"><div class="sb-num">11</div><div class="sb-label">Max Guest Capacity</div></div>
+    <div class="sb-item"><div class="sb-num">4.9★</div><div class="sb-label">Average Guest Rating</div></div>
+    <div class="sb-item"><div class="sb-num">100%</div><div class="sb-label">Nature Immersed</div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="section-tag">Guest Stories</div>
+  <h2 class="section-title">Words from <em>Our Guests</em></h2>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Waking up to the mist rolling over the tea gardens was something I'll never forget. The hosts made us feel completely at home from the moment we arrived."</p>
+      <div class="t-divider"></div>
+      <div class="t-author">Priya M.</div><div class="t-loc">Kolkata</div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"The cave trek and the waterfall walk were absolutely incredible. Our kids were completely enchanted by the whole experience. We're already planning to come back."</p>
+      <div class="t-divider"></div>
+      <div class="t-author">Rahul & Sunita K.</div><div class="t-loc">Delhi</div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Pure, unfiltered peace. No crowds, no noise — just the sound of wind through the tea garden. The family suite was perfect for our group. Highly recommended."</p>
+      <div class="t-divider"></div>
+      <div class="t-author">Aditya K.</div><div class="t-loc">Mumbai</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOST -->
+<div class="host">
+  <div class="section-tag">Your Hosts</div>
+  <div class="host-grid">
+    <div class="host-visual">
+      <div class="hv-img"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width=".6" opacity=".2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="hv-badge">
+        <div class="hv-badge-title">Cave Homestay</div>
+        <div class="hv-badge-sub">Tukdah · Darjeeling</div>
+      </div>
+    </div>
+    <div class="host-text">
+      <h2 class="section-title">Welcome from <em>Our Family</em></h2>
+      <p>We are a local Darjeeling family who have called Tukdah home for generations. This land, with its ancient cave, whispering tea gardens, and cascading waterfalls, is not just our address — it is our soul.</p>
+      <p>We opened Cave Homestay because we wanted to share the magic of this place with people who truly appreciate nature, quiet, and genuine warmth. Every guest who walks through our door becomes part of our extended family.</p>
+      <p>We speak Hindi, Bengali, and Nepali — and enough English to make sure you have everything you need. We are always just a call or WhatsApp away.</p>
+      <div class="host-contact">
+        <a href="https://wa.me/917602138962?text=Hello!%20I%20would%20like%20to%20know%20more%20about%20Cave%20Homestay." target="_blank" class="btn-primary">WhatsApp Us</a>
+        <a href="contact.html" class="btn-outline-light">Send Enquiry</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-logo">Cave <span>Homestay</span></div><p class="footer-tagline">Maneydara Basti, Tukdah Tea Estate, Darjeeling — a serene mountain escape.</p></div>
+    <div><div class="footer-heading">Pages</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="rooms.html">Rooms</a></li><li><a href="features.html">Features</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><ul class="footer-links"><li><a href="tel:+917602138962">+91 76021 38962</a></li><li><a href="mailto:prayags909@gmail.com">prayags909@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2025 Cave Homestay, Darjeeling.</div></div>
+</footer>
+<a href="https://wa.me/917602138962" target="_blank" class="wa-float"><div class="wa-tooltip">WhatsApp Us</div><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.089.537 4.09 1.562 5.854L.058 23.625a.5.5 0 0 0 .611.625l5.944-1.563A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+<script>window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('scrolled',scrollY>80));</script>
+</body></html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Cave Homestay Darjeeling</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.ph-bg { background: linear-gradient(145deg,#1a2e1a,#2d4a2a,#4a6b3c); }
+.gallery-main { padding: 72px 80px; background: var(--deep); }
+
+.filters {
+  display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 48px;
+}
+.f-btn {
+  background: transparent; border: 1px solid rgba(184,147,90,.22);
+  color: var(--fog); padding: 9px 22px; font-size: .62rem; letter-spacing: 3px;
+  text-transform: uppercase; cursor: pointer; font-family: 'Josefin Sans',sans-serif; transition: all .3s;
+}
+.f-btn:hover, .f-btn.active { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  gap: 4px;
+}
+.gi {
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: transform .3s;
+}
+.gi.wide { grid-column: span 2; }
+.gi.tall { grid-row: span 2; }
+.gi-bg {
+  width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+  transition: transform .6s ease;
+  display: flex; align-items: flex-end;
+}
+.gi:hover .gi-bg { transform: scale(1.06); }
+.gi-cap {
+  width: 100%; padding: 24px 18px 14px;
+  background: linear-gradient(to top,rgba(0,0,0,.75),transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.gi:hover .gi-cap { opacity: 1; }
+.gi-cap span { font-size: .58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--fog); }
+.gi-cap strong { display: block; font-size: .75rem; color: var(--cream); font-weight: 300; margin-bottom: 2px; font-family: 'Cormorant Garamond',serif; }
+.gi-icon {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; background: rgba(184,147,90,.85);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .3s;
+}
+.gi:hover .gi-icon { opacity: 1; }
+.gi-icon svg { width: 14px; height: 14px; stroke: var(--deep); fill: none; stroke-width: 2; }
+
+.gallery-note {
+  text-align: center; margin-top: 32px;
+  font-size: .75rem; color: rgba(200,191,173,.45);
+  font-style: italic; font-family: 'Cormorant Garamond',serif;
+}
+
+/* lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(8,6,4,.97); align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lb-close { position: absolute; top: 24px; right: 32px; background: none; border: none; color: var(--fog); font-size: 2rem; cursor: pointer; z-index: 1; }
+.lb-prev, .lb-next {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(184,147,90,.2); border: none; color: var(--fog);
+  font-size: 1.6rem; padding: 16px 22px; cursor: pointer; transition: background .3s; z-index: 1;
+}
+.lb-prev { left: 20px; } .lb-next { right: 20px; }
+.lb-prev:hover, .lb-next:hover { background: rgba(184,147,90,.5); }
+.lb-content {
+  width: 72vw; height: 62vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+}
+.lb-visual {
+  width: 100%; height: 100%; background-size: cover; background-position: center;
+  border: 1px solid rgba(184,147,90,.18);
+  transition: all .4s;
+}
+.lb-media { width: 100%; height: 100%; object-fit: cover; border: 1px solid rgba(184,147,90,.18); }
+.lb-meta { margin-top: 16px; text-align: center; }
+.lb-title { font-family: 'Cormorant Garamond',serif; font-size: 1.2rem; color: var(--cream); font-weight: 300; }
+.lb-cat { font-size: .58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+
+@media(max-width:1024px){
+  .gallery-main{padding:60px 40px;}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:768px){
+  .gallery-main{padding:48px 24px;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:200px;}
+  .gi.wide{grid-column:span 1;} .gi.tall{grid-row:span 1;}
+  .lb-content{width:90vw;height:50vh;}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Cave <span>Homestay</span></a>
+  <ul class="nav-links">
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://wa.me/917602138962" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <button class="mobile-close" onclick="document.getElementById('mob').classList.remove('open')">✕</button>
+  <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="rooms.html">Rooms</a>
+  <a href="features.html">Features</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</div>
+
+<div style="height:70px"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="height:44vh;min-height:300px;">
+  <div class="page-hero-bg ph-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-tag">Visual Journey</div>
+    <h1 class="page-hero-title">Photo <em>Gallery</em></h1>
+  </div>
+</div>
+
+<div class="gallery-main">
+  <div class="filters" id="filters">
+    <button class="f-btn active" onclick="filter('all',this)">All Photos</button>
+    <button class="f-btn" onclick="filter('rooms',this)">Rooms</button>
+    <button class="f-btn" onclick="filter('exterior',this)">Exterior</button>
+    <button class="f-btn" onclick="filter('cave',this)">Cave</button>
+    <button class="f-btn" onclick="filter('waterfalls',this)">Waterfalls</button>
+    <button class="f-btn" onclick="filter('teagarden',this)">Tea Garden</button>
+    <button class="f-btn" onclick="filter('view',this)">Views</button>
+  </div>
+
+  <div class="gallery-grid" id="gg">
+
+    <!-- ═══════════════ ROOMS (12 images) ═══════════════ -->
+    <div class="gi wide" data-cat="rooms" data-title="Double Bedroom — Mountain View" data-src="ASSETS/ROOMS/IMG_2724.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2724.JPG')"><div class="gi-cap"><strong>Double Bedroom — Mountain View</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Cosy Double Room" data-src="ASSETS/ROOMS/IMG_2731.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2731.JPG')"><div class="gi-cap"><strong>Cosy Double Room</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Double Room — Garden Side" data-src="ASSETS/ROOMS/IMG_2739.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2739.JPG')"><div class="gi-cap"><strong>Double Room — Garden Side</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi tall" data-cat="rooms" data-title="Family Suite — Interior" data-src="ASSETS/ROOMS/IMG_2742.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2742.JPG');height:100%"><div class="gi-cap"><strong>Family Suite — Interior</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Room View" data-src="ASSETS/ROOMS/IMG_2758.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2758.JPG')"><div class="gi-cap"><strong>Room View</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="rooms" data-title="Bedroom Detail" data-src="ASSETS/ROOMS/IMG_2764.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2764.JPG')"><div class="gi-cap"><strong>Bedroom Detail</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Room Ambience" data-src="ASSETS/ROOMS/IMG_2772.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2772.JPG')"><div class="gi-cap"><strong>Room Ambience</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Room Corner" data-src="ASSETS/ROOMS/IMG_2774.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2774.JPG')"><div class="gi-cap"><strong>Room Corner</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="rooms" data-title="Comfort Room" data-src="ASSETS/ROOMS/IMG_2790.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2790.JPG')"><div class="gi-cap"><strong>Comfort Room</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Room Interiors" data-src="ASSETS/ROOMS/IMG_2798.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2798.JPG')"><div class="gi-cap"><strong>Room Interiors</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Bedroom Window" data-src="ASSETS/ROOMS/IMG_2800.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2800.JPG')"><div class="gi-cap"><strong>Bedroom Window</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="rooms" data-title="Room & Bath" data-src="ASSETS/ROOMS/IMG_2801.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/ROOMS/IMG_2801.JPG')"><div class="gi-cap"><strong>Room &amp; Bath</strong><span>Rooms</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+
+    <!-- ═══════════════ EXTERIOR / HOMESTAY (17 images) ═══════════════ -->
+    <div class="gi wide" data-cat="exterior" data-title="Homestay Entrance" data-src="ASSETS/HOMESTAY/Imge.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/Imge.JPG')"><div class="gi-cap"><strong>Homestay Entrance</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Front View — Cave Homestay" data-src="ASSETS/HOMESTAY/WhatsApp Image 2024-11-05 at 5.23.33 PM (2).jpeg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/WhatsApp Image 2024-11-05 at 5.23.33 PM (2).jpeg')"><div class="gi-cap"><strong>Front View — Cave Homestay</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Garden &amp; Surroundings" data-src="ASSETS/HOMESTAY/IMG_2680.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2680.JPG')"><div class="gi-cap"><strong>Garden &amp; Surroundings</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi tall" data-cat="exterior" data-title="Property Grounds" data-src="ASSETS/HOMESTAY/IMG_2684.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2684.JPG');height:100%"><div class="gi-cap"><strong>Property Grounds</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Mountain Facing Side" data-src="ASSETS/HOMESTAY/IMG_2685.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2685.JPG')"><div class="gi-cap"><strong>Mountain Facing Side</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="exterior" data-title="Outdoor Pathway" data-src="ASSETS/HOMESTAY/IMG_2690.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2690.JPG')"><div class="gi-cap"><strong>Outdoor Pathway</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Homestay Exterior" data-src="ASSETS/HOMESTAY/IMG_2704.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2704.JPG')"><div class="gi-cap"><strong>Homestay Exterior</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Side Verandah" data-src="ASSETS/HOMESTAY/IMG_2707.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2707.JPG')"><div class="gi-cap"><strong>Side Verandah</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="exterior" data-title="Courtyard" data-src="ASSETS/HOMESTAY/IMG_2708.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2708.JPG')"><div class="gi-cap"><strong>Courtyard</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Lush Surroundings" data-src="ASSETS/HOMESTAY/IMG_2732.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2732.JPG')"><div class="gi-cap"><strong>Lush Surroundings</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Open Air Feel" data-src="ASSETS/HOMESTAY/IMG_2740.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2740.JPG')"><div class="gi-cap"><strong>Open Air Feel</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="exterior" data-title="Nature Around Us" data-src="ASSETS/HOMESTAY/IMG_2872.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2872.JPG')"><div class="gi-cap"><strong>Nature Around Us</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Misty Exterior" data-src="ASSETS/HOMESTAY/IMG_2912.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/IMG_2912.JPG')"><div class="gi-cap"><strong>Misty Exterior</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Homestay — Front Angle A" data-src="ASSETS/HOMESTAY/Imga.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/Imga.JPG')"><div class="gi-cap"><strong>Homestay — Front Angle A</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Homestay — Front Angle B" data-src="ASSETS/HOMESTAY/Imgb.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/Imgb.JPG')"><div class="gi-cap"><strong>Homestay — Front Angle B</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="exterior" data-title="Homestay — Front Angle C" data-src="ASSETS/HOMESTAY/Imgc.JPG" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/Imgc.JPG')"><div class="gi-cap"><strong>Homestay — Front Angle C</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="exterior" data-title="Homestay — Front Angle D" data-src="ASSETS/HOMESTAY/imgd.jpeg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/HOMESTAY/imgd.jpeg')"><div class="gi-cap"><strong>Homestay — Front Angle D</strong><span>Exterior</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+
+    <!-- ═══════════════ CAVE (11 images) ═══════════════ -->
+    <div class="gi wide" data-cat="cave" data-title="The Cave — Natural Wonder" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.25_72aa7091.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.25_72aa7091.jpg')"><div class="gi-cap"><strong>The Cave — Natural Wonder</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="cave" data-title="Cave Interior I" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.26_760abd27.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.26_760abd27.jpg')"><div class="gi-cap"><strong>Cave Interior I</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi tall" data-cat="cave" data-title="Cave Interior II" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.26_f108ecb4.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.26_f108ecb4.jpg');height:100%"><div class="gi-cap"><strong>Cave Interior II</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="cave" data-title="Cave Depths" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.27_2fc012ae.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.27_2fc012ae.jpg')"><div class="gi-cap"><strong>Cave Depths</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="cave" data-title="Cave Rock Formation" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.27_253e9aa1.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.27_253e9aa1.jpg')"><div class="gi-cap"><strong>Cave Rock Formation</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="cave" data-title="Cave Passage" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.28_b9c284c3.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.28_b9c284c3.jpg')"><div class="gi-cap"><strong>Cave Passage</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="cave" data-title="Cave Trail I" data-src="ASSETS/cave/photo_6183709487341355730_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/photo_6183709487341355730_y.jpg')"><div class="gi-cap"><strong>Cave Trail I</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="cave" data-title="Cave Trail II" data-src="ASSETS/cave/photo_6183709487341355731_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/photo_6183709487341355731_y.jpg')"><div class="gi-cap"><strong>Cave Trail II</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="cave" data-title="Cave Trail III" data-src="ASSETS/cave/photo_6183709487341355732_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/photo_6183709487341355732_y.jpg')"><div class="gi-cap"><strong>Cave Trail III</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="cave" data-title="Cave Entrance View" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.08_081bb058.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.08_081bb058.jpg')"><div class="gi-cap"><strong>Cave Entrance View</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="cave" data-title="Cave Mouth" data-src="ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.10_096875a2.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/cave/WhatsApp Image 2025-10-27 at 21.45.10_096875a2.jpg')"><div class="gi-cap"><strong>Cave Mouth</strong><span>Cave</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+
+    <!-- ═══════════════ WATERFALLS (17 images + 1 video) ═══════════════ -->
+    <div class="gi tall" data-cat="waterfalls" data-title="Nearby Waterfall I" data-src="ASSETS/WATERFALL/photo_6183709487341355722_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355722_y.jpg');height:100%"><div class="gi-cap"><strong>Nearby Waterfall I</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="waterfalls" data-title="Waterfall Cascade I" data-src="ASSETS/WATERFALL/photo_6183709487341355723_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355723_y.jpg')"><div class="gi-cap"><strong>Waterfall Cascade I</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Waterfall Cascade II" data-src="ASSETS/WATERFALL/photo_6183709487341355725_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355725_y.jpg')"><div class="gi-cap"><strong>Waterfall Cascade II</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Forest Waterfall Trail I" data-src="ASSETS/WATERFALL/photo_6183709487341355733_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355733_y.jpg')"><div class="gi-cap"><strong>Forest Waterfall Trail I</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="waterfalls" data-title="Forest Waterfall Trail II" data-src="ASSETS/WATERFALL/photo_6183709487341355735_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355735_y.jpg')"><div class="gi-cap"><strong>Forest Waterfall Trail II</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Cascade at Tukdah I" data-src="ASSETS/WATERFALL/photo_6183709487341355736_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355736_y.jpg')"><div class="gi-cap"><strong>Cascade at Tukdah I</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Cascade at Tukdah II" data-src="ASSETS/WATERFALL/photo_6183709487341355737_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355737_y.jpg')"><div class="gi-cap"><strong>Cascade at Tukdah II</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="waterfalls" data-title="Waterfall at Mist" data-src="ASSETS/WATERFALL/photo_6183709487341355738_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355738_y.jpg')"><div class="gi-cap"><strong>Waterfall at Mist</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Waterfall at Dawn" data-src="ASSETS/WATERFALL/photo_6183709487341355739_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355739_y.jpg')"><div class="gi-cap"><strong>Waterfall at Dawn</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi tall" data-cat="waterfalls" data-title="Waterfall Panorama" data-src="ASSETS/WATERFALL/photo_6183709487341355740_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/photo_6183709487341355740_y.jpg');height:100%"><div class="gi-cap"><strong>Waterfall Panorama</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="waterfalls" data-title="Waterfall Scene I" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.09_6b7ee06b.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.09_6b7ee06b.jpg')"><div class="gi-cap"><strong>Waterfall Scene I</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Waterfall Scene II" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.09_125fef36.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.09_125fef36.jpg')"><div class="gi-cap"><strong>Waterfall Scene II</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Waterfall Scene III" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.10_5c177fdd.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.10_5c177fdd.jpg')"><div class="gi-cap"><strong>Waterfall Scene III</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="waterfalls" data-title="Waterfall Scene IV" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.11_2552196a.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.11_2552196a.jpg')"><div class="gi-cap"><strong>Waterfall Scene IV</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Waterfall Scene V" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.22_36b2114c.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.22_36b2114c.jpg')"><div class="gi-cap"><strong>Waterfall Scene V</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="waterfalls" data-title="Waterfall Scene VI" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.23_4c7a107c.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.23_4c7a107c.jpg')"><div class="gi-cap"><strong>Waterfall Scene VI</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="waterfalls" data-title="Waterfall Scene VII" data-src="ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.24_15aa0573.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/WATERFALL/WhatsApp Image 2025-10-27 at 21.45.24_15aa0573.jpg')"><div class="gi-cap"><strong>Waterfall Scene VII</strong><span>Waterfalls</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <!-- Waterfall VIDEO tile -->
+    <div class="gi wide" data-cat="waterfalls" data-title="Waterfall — Live View" data-src="ASSETS/WATERFALL/WhatsApp Video 2025-10-27 at 21.45.20_b59887be.mp4" data-type="video" onclick="lb(this)">
+      <div class="gi-bg" style="background:linear-gradient(145deg,#0e2030,#1e4060,#2e6080)">
+        <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;">
+          <source src="ASSETS/WATERFALL/WhatsApp Video 2025-10-27 at 21.45.20_b59887be.mp4" type="video/mp4">
+        </video>
+        <div class="gi-cap" style="position:relative;z-index:1;"><strong>Waterfall — Live View</strong><span>Waterfalls</span></div>
+      </div>
+      <div class="gi-icon" style="z-index:2;"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+    </div>
+
+    <!-- ═══════════════ TEA GARDEN (7 images) ═══════════════ -->
+    <div class="gi wide" data-cat="teagarden" data-title="Tukdah Tea Estate I" data-src="ASSETS/TEA GARDEN/photo_6181457687527671678_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6181457687527671678_y.jpg')"><div class="gi-cap"><strong>Tukdah Tea Estate I</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="teagarden" data-title="Tukdah Tea Estate II" data-src="ASSETS/TEA GARDEN/photo_6181457687527671679_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6181457687527671679_y.jpg')"><div class="gi-cap"><strong>Tukdah Tea Estate II</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi tall" data-cat="teagarden" data-title="Tea Garden Rows" data-src="ASSETS/TEA GARDEN/photo_6183709487341355752_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6183709487341355752_y.jpg');height:100%"><div class="gi-cap"><strong>Tea Garden Rows</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="teagarden" data-title="Tea Rows at Dawn" data-src="ASSETS/TEA GARDEN/photo_6181457687527671673_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6181457687527671673_y.jpg')"><div class="gi-cap"><strong>Tea Rows at Dawn</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="teagarden" data-title="Tea Plucking Season" data-src="ASSETS/TEA GARDEN/photo_6181457687527671674_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6181457687527671674_y.jpg')"><div class="gi-cap"><strong>Tea Plucking Season</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="teagarden" data-title="Tea Estate Landscape" data-src="ASSETS/TEA GARDEN/photo_6181457687527671675_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6181457687527671675_y.jpg')"><div class="gi-cap"><strong>Tea Estate Landscape</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="teagarden" data-title="Tea Garden Morning" data-src="ASSETS/TEA GARDEN/photo_6181457687527671676_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/TEA GARDEN/photo_6181457687527671676_y.jpg')"><div class="gi-cap"><strong>Tea Garden Morning</strong><span>Tea Garden</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+
+    <!-- ═══════════════ VIEWS (8 images) ═══════════════ -->
+    <div class="gi wide tall" data-cat="view" data-title="Valley View — Darjeeling Hills" data-src="ASSETS/VIEW/photo_6181457687527671677_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/photo_6181457687527671677_y.jpg');height:100%"><div class="gi-cap"><strong>Valley View — Darjeeling Hills</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="view" data-title="Misty Morning View" data-src="ASSETS/VIEW/photo_6183709487341355740_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/photo_6183709487341355740_y.jpg')"><div class="gi-cap"><strong>Misty Morning View</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="view" data-title="Sunset Over the Hills" data-src="ASSETS/VIEW/photo_6183709487341355754_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/photo_6183709487341355754_y.jpg')"><div class="gi-cap"><strong>Sunset Over the Hills</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="view" data-title="Panoramic Valley View" data-src="ASSETS/VIEW/WhatsApp Image 2025-09-04 at 17.35.52_30b43050.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/WhatsApp Image 2025-09-04 at 17.35.52_30b43050.jpg')"><div class="gi-cap"><strong>Panoramic Valley View</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="view" data-title="Evening Glow" data-src="ASSETS/VIEW/WhatsApp Image 2025-09-14 at 20.02.18_75e2b27e.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/WhatsApp Image 2025-09-14 at 20.02.18_75e2b27e.jpg')"><div class="gi-cap"><strong>Evening Glow</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="view" data-title="Landscape View" data-src="ASSETS/VIEW/l.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/l.jpg')"><div class="gi-cap"><strong>Landscape View</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi wide" data-cat="view" data-title="Hills at Sunrise" data-src="ASSETS/VIEW/photo_6181457687527671671_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/photo_6181457687527671671_y.jpg')"><div class="gi-cap"><strong>Hills at Sunrise</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+    <div class="gi" data-cat="view" data-title="Mountain Silhouette" data-src="ASSETS/VIEW/photo_6181457687527671673_y.jpg" onclick="lb(this)">
+      <div class="gi-bg" style="background-image:url('ASSETS/VIEW/photo_6181457687527671673_y.jpg')"><div class="gi-cap"><strong>Mountain Silhouette</strong><span>Views</span></div></div>
+      <div class="gi-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+    </div>
+
+  </div><!-- /gallery-grid -->
+</div><!-- /gallery-main -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <button class="lb-prev" onclick="navLB(-1)">‹</button>
+  <div class="lb-content">
+    <div id="lb-media-wrap" style="width:100%;height:100%;"></div>
+    <div class="lb-meta">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-cat" id="lb-cat"></div>
+    </div>
+  </div>
+  <button class="lb-next" onclick="navLB(1)">›</button>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Cave <span>Homestay</span></div>
+      <p class="footer-tagline">Maneydara Basti, Tukdah Tea Estate, Darjeeling — a serene mountain escape.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Pages</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li><li><a href="rooms.html">Rooms</a></li>
+        <li><a href="features.html">Features</a></li><li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+917602138962">+91 76021 38962</a></li>
+        <li><a href="mailto:cavehomestaydarjeeling@gmail.com">cavehomestaydarjeeling@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Cave Homestay, Darjeeling.</div>
+    <div class="footer-social">
+      <a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a href="https://wa.me/917602138962" target="_blank"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/917602138962" target="_blank" class="wa-float"><div class="wa-tooltip">WhatsApp Us</div><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.089.537 4.09 1.562 5.854L.058 23.625a.5.5 0 0 0 .611.625l5.944-1.563A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('scrolled',scrollY>80));
+
+function filter(cat,btn){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gi').forEach(i=>{
+    i.style.display=(cat==='all'||i.dataset.cat===cat)?'':'none';
+  });
+}
+
+let lbIdx=0;
+function visibleItems(){return[...document.querySelectorAll('.gi')].filter(i=>i.style.display!=='none');}
+
+function lb(el){
+  const items=visibleItems();
+  lbIdx=items.indexOf(el);
+  showLB(items[lbIdx]);
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function showLB(el){
+  const src = el.dataset.src || '';
+  const type = el.dataset.type || 'image';
+  const wrap = document.getElementById('lb-media-wrap');
+  wrap.innerHTML = '';
+  if(type === 'video'){
+    const v = document.createElement('video');
+    v.src = src; v.controls = true; v.autoplay = true;
+    v.style.cssText = 'width:100%;height:100%;object-fit:contain;border:1px solid rgba(184,147,90,.18);';
+    wrap.appendChild(v);
+  } else {
+    const d = document.createElement('div');
+    d.className = 'lb-visual';
+    d.style.backgroundImage = src ? "url('"+src+"')" : '';
+    wrap.appendChild(d);
+  }
+  document.getElementById('lb-title').textContent = el.dataset.title;
+  document.getElementById('lb-cat').textContent = el.dataset.cat;
+}
+
+function closeLB(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lb-media-wrap').innerHTML='';
+}
+function navLB(dir){
+  const items=visibleItems();
+  lbIdx=(lbIdx+dir+items.length)%items.length;
+  showLB(items[lbIdx]);
+}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLB();});
+</script>
+</body>
+</html>

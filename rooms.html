@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms & Pricing — Cave Homestay Darjeeling</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.ph-bg{background:linear-gradient(135deg,#2d1f0e,#4a3520,#6b5535,#3d2a18);}
+.rooms-page{padding:80px 80px; background:var(--cream);}
+
+.rooms-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:80px;}
+.ri-visual{position:relative;height:420px;}
+.ri-img-main{position:absolute;right:0;top:0;width:78%;height:78%;background:linear-gradient(145deg,#3d2e1e,#6b4d30,#8a6645);display:flex;align-items:center;justify-content:center;}
+.ri-img-accent{position:absolute;left:0;bottom:0;width:50%;height:50%;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.ri-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--gold);font-weight:300;line-height:1;}
+.ri-lbl{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--fog);}
+.ri-text p{font-size:.82rem;line-height:1.95;color:#6b5f50;margin-bottom:16px;font-weight:300;}
+
+.divider{width:60px;height:1px;background:var(--gold);margin:32px 0;}
+
+/* room cards */
+.room-cards{display:flex;flex-direction:column;gap:4px;}
+.rc{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  background:var(--cream);border:1px solid rgba(44,36,22,.08);
+  overflow:hidden;transition:box-shadow .3s;
+}
+.rc:hover{box-shadow:0 16px 48px rgba(44,36,22,.12);}
+.rc.reverse{direction:rtl;}
+.rc.reverse>*{direction:ltr;}
+.rc-visual{position:relative;min-height:380px;overflow:hidden;}
+.rc-bg{width:100%;height:100%;background-size:cover;background-position:center;transition:transform .7s;}
+.rc:hover .rc-bg{transform:scale(1.04);}
+.rb-1{background:linear-gradient(145deg,#3d2e1e,#6b4d30,#8a6645);}
+.rb-2{background:linear-gradient(135deg,#2e2018,#5a3d28,#7a5538);}
+.rb-3{background:linear-gradient(155deg,#251b10,#4a3520,#6b5035);}
+.rb-4{background:linear-gradient(140deg,#2d3525,#4a5a38,#6a8050);}
+.rc-badge{position:absolute;top:20px;left:20px;background:var(--gold);color:var(--deep);font-size:.58rem;letter-spacing:3px;text-transform:uppercase;padding:4px 14px;font-weight:600;}
+.rc-num{position:absolute;bottom:20px;right:20px;font-family:'Cormorant Garamond',serif;font-size:4rem;color:rgba(255,255,255,.12);font-weight:300;line-height:1;}
+.rc-info{padding:48px 52px;display:flex;flex-direction:column;justify-content:center;}
+.rc-type{font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.rc-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--stone);margin-bottom:16px;line-height:1.15;}
+.rc-desc{font-size:.8rem;color:#7a6a55;line-height:1.9;margin-bottom:24px;font-weight:300;}
+.rc-specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.rs{display:flex;align-items:center;gap:8px;}
+.rs svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0;}
+.rs span{font-size:.65rem;letter-spacing:1px;color:#6a5a45;}
+.rc-price{display:flex;align-items:baseline;gap:8px;margin-bottom:24px;padding:16px 0;border-top:1px solid rgba(44,36,22,.08);border-bottom:1px solid rgba(44,36,22,.08);}
+.rp-amount{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--stone);font-weight:300;}
+.rp-note{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:#9a8a70;}
+.rc-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* what's included */
+.included{background:var(--mist);padding:72px 80px;}
+.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.inc-item{background:var(--cream);padding:32px 28px;border:1px solid rgba(44,36,22,.07);transition:all .3s;}
+.inc-item:hover{border-color:var(--gold);transform:translateY(-3px);}
+.inc-icon{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.5;margin-bottom:14px;}
+.inc-name{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--stone);margin-bottom:6px;}
+.inc-desc{font-size:.72rem;color:#7a6a55;line-height:1.75;font-weight:300;}
+
+/* house rules */
+.rules{background:var(--stone);padding:72px 80px;}
+.rules .section-title{color:var(--cream);}
+.rules .section-lead{color:var(--fog);}
+.rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:20px 24px;border:1px solid rgba(184,147,90,.12);}
+.rule-icon{flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+.rule-icon svg{width:18px;height:18px;fill:none;stroke-width:1.5;}
+.rule-icon.ok svg{stroke:var(--tea);}
+.rule-icon.no svg{stroke:#c07070;}
+.rule-text{font-size:.75rem;color:var(--fog);line-height:1.7;font-weight:300;}
+.rule-text strong{color:var(--cream);font-weight:400;}
+
+/* cta */
+.rooms-cta{background:var(--deep);padding:64px 80px;text-align:center;}
+.rooms-cta .section-title{color:var(--cream);margin-bottom:8px;}
+.rooms-cta .section-title em{color:var(--gold);}
+.rooms-cta p{color:var(--fog);font-size:.82rem;font-weight:300;line-height:1.8;max-width:480px;margin:0 auto 32px;}
+.rooms-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+@media(max-width:1024px){
+  .rooms-page{padding:60px 40px;}
+  .rooms-intro{grid-template-columns:1fr;gap:48px;}
+  .ri-visual{height:340px;}
+  .rc{grid-template-columns:1fr;}
+  .rc.reverse{direction:ltr;}
+  .rc-visual{min-height:280px;}
+  .rc-info{padding:36px 36px;}
+  .included,.rules,.rooms-cta{padding:60px 40px;}
+  .inc-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .rooms-page{padding:48px 24px;}
+  .rc-specs{grid-template-columns:1fr;}
+  .inc-grid{grid-template-columns:1fr;}
+  .rules-grid{grid-template-columns:1fr;}
+  .included,.rules,.rooms-cta{padding:48px 24px;}
+  .rc-info{padding:28px 28px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Cave <span>Homestay</span></a>
+  <ul class="nav-links">
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="rooms.html" class="active">Rooms</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="https://wa.me/917602138962" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('mob').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <button class="mobile-close" onclick="document.getElementById('mob').classList.remove('open')">✕</button>
+  <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="rooms.html">Rooms</a>
+  <a href="features.html">Features</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</div>
+
+<div style="height:70px"></div>
+<div class="page-hero">
+  <div class="page-hero-bg ph-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-tag">Accommodation</div>
+    <h1 class="page-hero-title">Rooms &amp; <em>Pricing</em></h1>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="rooms-page">
+  <div class="rooms-intro">
+    <div class="ri-visual">
+      <div class="ri-img-main"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width=".7" opacity=".3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div class="ri-img-accent">
+        <div class="ri-num">4</div>
+        <div class="ri-lbl">Rooms</div>
+      </div>
+    </div>
+    <div class="ri-text">
+      <div class="section-tag">Our Rooms</div>
+      <h2 class="section-title">Warm Rooms,<br><em>Mountain Soul</em></h2>
+      <p>Each of our four rooms has been thoughtfully furnished to offer comfort while keeping you close to nature. Wake up to the mist, fall asleep to the sounds of the forest.</p>
+      <p>We have 3 double-bed rooms ideal for couples or groups of three, and one spacious family suite with 3 beds that sleeps up to 5 guests.</p>
+      <div class="divider"></div>
+      <p style="font-size:.72rem;color:var(--gold);letter-spacing:2px;">Contact us for current pricing — rates may vary by season and group size.</p>
+    </div>
+  </div>
+
+  <!-- ROOM CARDS -->
+  <div class="room-cards">
+    <div class="rc">
+      <div class="rc-visual"><div class="rc-bg rb-1"></div><div class="rc-badge">Double Bed</div><div class="rc-num">01</div></div>
+      <div class="rc-info">
+        <div class="rc-type">Room 1</div>
+        <h2 class="rc-name">Hill-View<br>Double Room</h2>
+        <p class="rc-desc">A warm, inviting double room with sweeping views of the Darjeeling hills. Enjoy the mist rolling in across the valley every morning from the comfort of your room.</p>
+        <div class="rc-specs">
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Up to 3 Guests</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2"/></svg><span>1 Double Bed</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Hill View</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div>
+        </div>
+        <div class="rc-price">
+          <div class="rp-amount">Contact for Price</div>
+          <div class="rp-note">Per Night</div>
+        </div>
+        <div class="rc-btns">
+          <a href="contact.html" class="btn-primary">Enquire</a>
+          <a href="https://wa.me/917602138962?text=Hello!%20I%20am%20interested%20in%20Room%201%20(Hill-View%20Double)." target="_blank" class="btn-outline">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rc reverse">
+      <div class="rc-visual"><div class="rc-bg rb-2"></div><div class="rc-badge">Double Bed</div><div class="rc-num">02</div></div>
+      <div class="rc-info">
+        <div class="rc-type">Room 2</div>
+        <h2 class="rc-name">Garden<br>Double Room</h2>
+        <p class="rc-desc">Open toward the lush garden, this room lets the morning mist and birdsong drift in. A cosy retreat for couples or a family of three seeking quiet connection with nature.</p>
+        <div class="rc-specs">
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Up to 3 Guests</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2"/></svg><span>1 Double Bed</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/><path d="M12 10a2 2 0 0 1 2 2"/></svg><span>Garden View</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div>
+        </div>
+        <div class="rc-price">
+          <div class="rp-amount">Contact for Price</div>
+          <div class="rp-note">Per Night</div>
+        </div>
+        <div class="rc-btns">
+          <a href="contact.html" class="btn-primary">Enquire</a>
+          <a href="https://wa.me/917602138962?text=Hello!%20I%20am%20interested%20in%20Room%202%20(Garden%20Double)." target="_blank" class="btn-outline">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rc">
+      <div class="rc-visual"><div class="rc-bg rb-3"></div><div class="rc-badge">Double Bed</div><div class="rc-num">03</div></div>
+      <div class="rc-info">
+        <div class="rc-type">Room 3</div>
+        <h2 class="rc-name">Forest<br>Double Room</h2>
+        <p class="rc-desc">Closest to the forest edge, this room offers the deepest connection with nature. The sounds of the jungle and cool mountain air make it an unforgettable retreat.</p>
+        <div class="rc-specs">
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Up to 3 Guests</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2"/></svg><span>1 Double Bed</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Forest Edge</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div>
+        </div>
+        <div class="rc-price">
+          <div class="rp-amount">Contact for Price</div>
+          <div class="rp-note">Per Night</div>
+        </div>
+        <div class="rc-btns">
+          <a href="contact.html" class="btn-primary">Enquire</a>
+          <a href="https://wa.me/917602138962?text=Hello!%20I%20am%20interested%20in%20Room%203%20(Forest%20Double)." target="_blank" class="btn-outline">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rc reverse" style="border:2px solid var(--gold);">
+      <div class="rc-visual"><div class="rc-bg rb-4"></div><div class="rc-badge">★ Family Suite</div><div class="rc-num">04</div></div>
+      <div class="rc-info">
+        <div class="rc-type">Room 4 — Signature</div>
+        <h2 class="rc-name">The Cave<br>Family Suite</h2>
+        <p class="rc-desc">Our largest and most celebrated room. This three-bedded suite is perfect for families or groups. Spacious, warm, and filled with light — it offers the best views in the house and ample space for up to five guests to feel truly at home.</p>
+        <div class="rc-specs">
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Up to 5 Guests</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M2 9V7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2"/></svg><span>3 Beds</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Best Views</span></div>
+          <div class="rs"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><span>Free WiFi</span></div>
+        </div>
+        <div class="rc-price">
+          <div class="rp-amount">Contact for Price</div>
+          <div class="rp-note">Per Night · Best Value</div>
+        </div>
+        <div class="rc-btns">
+          <a href="contact.html" class="btn-primary">Enquire Now</a>
+          <a href="https://wa.me/917602138962?text=Hello!%20I%20am%20interested%20in%20the%20Family%20Suite%20(Room%204)." target="_blank" class="btn-outline">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT'S INCLUDED -->
+<div class="included">
+  <div class="section-tag">Every Room Includes</div>
+  <h2 class="section-title">What's <em>Included</em></h2>
+  <div class="inc-grid">
+    <div class="inc-item"><svg class="inc-icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg><div class="inc-name">Free WiFi</div><div class="inc-desc">High-speed wireless internet throughout the property, complimentary for all guests.</div></div>
+    <div class="inc-item"><svg class="inc-icon" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div class="inc-name">Parking</div><div class="inc-desc">Safe, dedicated parking space for your vehicle at no extra cost.</div></div>
+    <div class="inc-item"><svg class="inc-icon" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg><div class="inc-name">Breakfast</div><div class="inc-desc">Start your morning with a warm home-cooked breakfast featuring local Darjeeling flavours.</div></div>
+    <div class="inc-item"><svg class="inc-icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg><div class="inc-name">Daily Housekeeping</div><div class="inc-desc">Fresh linens and daily room cleaning to keep your stay comfortable throughout.</div></div>
+    <div class="inc-item"><svg class="inc-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg><div class="inc-name">24/7 Host Assistance</div><div class="inc-desc">Our hosts are always on hand for any help, suggestions, or arrangements you may need.</div></div>
+    <div class="inc-item"><svg class="inc-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><div class="inc-name">Nature Experiences</div><div class="inc-desc">Guided access to the cave, tea garden walks, and nearby waterfall trails.</div></div>
+  </div>
+</div>
+
+<!-- HOUSE RULES -->
+<div class="rules">
+  <div class="section-tag">House Rules</div>
+  <h2 class="section-title" style="color:var(--cream);">Policies &amp; <em style="color:var(--fog)">Guidelines</em></h2>
+  <p class="section-lead">To ensure a peaceful stay for all our guests, we kindly ask you to observe the following.</p>
+  <div class="rules-grid">
+    <div class="rule"><div class="rule-icon ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="rule-text"><strong>Check-in: 12:00 PM / Check-out: 11:00 AM</strong><br>Early check-in or late check-out may be arranged subject to availability.</div></div>
+    <div class="rule"><div class="rule-icon ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="rule-text"><strong>Families &amp; Groups Welcome</strong><br>We warmly welcome families, couples, and small groups of friends.</div></div>
+    <div class="rule"><div class="rule-icon no"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="rule-text"><strong>No Smoking Indoors</strong><br>Smoking is not permitted inside any of the rooms or common areas.</div></div>
+    <div class="rule"><div class="rule-icon no"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><div class="rule-text"><strong>No Loud Noise After 10 PM</strong><br>Please maintain a peaceful environment for all guests after 10 PM.</div></div>
+    <div class="rule"><div class="rule-icon ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="rule-text"><strong>Pets on Request</strong><br>Well-behaved pets may be considered on a case-by-case basis.</div></div>
+    <div class="rule"><div class="rule-icon ok"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="rule-text"><strong>Advance Booking Recommended</strong><br>We advise booking ahead, especially during peak season (Oct–May).</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="rooms-cta">
+  <div class="section-tag" style="justify-content:center">Ready to Book?</div>
+  <h2 class="section-title">Reserve Your <em>Stay Today</em></h2>
+  <p>Send us a message or WhatsApp us directly to check availability and confirm your booking at Cave Homestay.</p>
+  <div class="rooms-cta-btns">
+    <a href="contact.html" class="btn-primary">Send Enquiry</a>
+    <a href="https://wa.me/917602138962?text=Hello!%20I%20would%20like%20to%20book%20a%20room%20at%20Cave%20Homestay." target="_blank" class="btn-outline-light">WhatsApp Us</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-logo">Cave <span>Homestay</span></div><p class="footer-tagline">Maneydara Basti, Tukdah Tea Estate, Darjeeling — a serene mountain escape.</p></div>
+    <div><div class="footer-heading">Pages</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><div class="footer-heading">Contact</div><ul class="footer-links"><li><a href="tel:+917602138962">+91 76021 38962</a></li><li><a href="mailto:prayags909@gmail.com">prayags909@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2025 Cave Homestay, Darjeeling.</div></div>
+</footer>
+<a href="https://wa.me/917602138962" target="_blank" class="wa-float"><div class="wa-tooltip">WhatsApp Us</div><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.089.537 4.09 1.562 5.854L.058 23.625a.5.5 0 0 0 .611.625l5.944-1.563A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+<script>window.addEventListener('scroll',()=>document.getElementById('main-nav').classList.toggle('scrolled',scrollY>80));</script>
+</body></html>
